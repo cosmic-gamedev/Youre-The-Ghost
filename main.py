@@ -121,6 +121,7 @@ for r in range(320, 0, -2):
     pygame.draw.circle(temp_surface, (val, val, val, val), (320, 180), r)
 temp_large = pygame.transform.scale(temp_surface, (1280, 720))
 vignette_mask.blit(temp_large, (0, 0), special_flags=pygame.BLEND_RGBA_SUB)
+vignette_mask = vignette_mask.convert_alpha()
 
 def draw_loading_screen(percent):
     screen.fill((0, 0, 0))
@@ -279,9 +280,17 @@ def guard_can_see_player(g, player_world_pos, world_walls):
     line_start = g["world_pos"] + pygame.Vector2(25, 25)
     line_end = player_world_pos + pygame.Vector2(25, 25)
 
+    # Bounding box check to only test walls along the ray trajectory
+    min_x = min(line_start.x, line_end.x)
+    max_x = max(line_start.x, line_end.x)
+    min_y = min(line_start.y, line_end.y)
+    max_y = max(line_start.y, line_end.y)
+    line_rect = pygame.FRect(min_x, min_y, max_x - min_x, max_y - min_y)
+
     for wall in world_walls:
-        if wall.clipline(line_start, line_end):
-            return False
+        if line_rect.colliderect(wall):
+            if wall.clipline(line_start, line_end):
+                return False
     return True
 
 def draw_guard(g, screen, cam_x, cam_y):
@@ -366,7 +375,7 @@ def fps():
     screen.blit(fps_text, (1130, 0))
 
 while True:
-    dt = clock.tick_busy_loop(60) / 1000.0
+    dt = clock.tick(60) / 1000.0
     events = pygame.event.get()
     for event in events:
         if event.type == pygame.QUIT:
@@ -716,9 +725,10 @@ while True:
             shard_frame_idx = (shard_frame_idx + 1) % len(shard_sprites)
             guard_frame_idx = (guard_frame_idx + 1) % 4
 
-        screen.blits(((wall_image, (w.x + camera_x, w.y + camera_y)) for w in world_walls))
-        screen.blits(((shard_sprites[shard_frame_idx], (s.x + camera_x, s.y + camera_y)) for s in shards))
-        screen.blits(((exit_image, (e.x + camera_x, e.y + camera_y)) for e in exits))
+        # Only blit tiles that are actually visible on screen (culling)
+        screen.blits(((wall_image, (w.x + camera_x, w.y + camera_y)) for w in world_walls if -tile_size <= w.x + camera_x < 1280 and -tile_size <= w.y + camera_y < 720))
+        screen.blits(((shard_sprites[shard_frame_idx], (s.x + camera_x, s.y + camera_y)) for s in shards if -tile_size <= s.x + camera_x < 1280 and -tile_size <= s.y + camera_y < 720))
+        screen.blits(((exit_image, (e.x + camera_x, e.y + camera_y)) for e in exits if -tile_size <= e.x + camera_x < 1280 and -tile_size <= e.y + camera_y < 720))
 
         player_pos = pygame.Vector2(player_world_x, player_world_y)
         for g in guards:

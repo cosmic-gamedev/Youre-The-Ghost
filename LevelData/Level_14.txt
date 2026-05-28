@@ -1,5 +1,5 @@
 W,W,W,W,W,W,W
-W,P,.,.,G-L3-D2,.,W
+W,P,.,G-D3,.,.,W
 W,.,W,W,W,.,W
 W,.,.,.,S,.,W
 W,W,W,W,W,.,W

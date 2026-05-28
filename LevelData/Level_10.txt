@@ -1,6 +1,6 @@
 W,W,W,W,W,W
-W,P,.,.,G-L2,W
-W,.,.,,S,W
+W,P,.,.,.,W
+W,G-R2,.,S,W
 W,.,W,W,W,W
 W,.,.,.,E,W
 W,W,W,W,W,W
