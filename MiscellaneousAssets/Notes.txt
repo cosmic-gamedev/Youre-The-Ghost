@@ -1,0 +1,4 @@
+===NOTES - You're The Ghost===
+
+Tile Size = 32
+Tiles per Screen = 40

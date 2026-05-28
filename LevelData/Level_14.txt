@@ -1,0 +1,7 @@
+W,W,W,W,W,W,W
+W,P,.,.,G-L3-D2,.,W
+W,.,W,W,W,.,W
+W,.,.,.,S,.,W
+W,W,W,W,W,.,W
+W,E,.,.,.,.,W
+W,W,W,W,W,W,W

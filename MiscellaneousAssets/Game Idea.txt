@@ -1,0 +1,16 @@
+===YOU'RE THE GHOST===
+
+-Game Storyline-
+You are a super intelligent AI virus, living in the 22nd century. You have been created for one purpose
+Your job is to retrieve data from encrypted system and upload them to the dark web. 
+But the assignment this time is unlike many others
+You are assigned to attack a system with the cutting edge security OS of the time. 
+
+-Game Mechanics-
+The moment you enter the system, it alerts the Kernel (Brain of the OS). 
+It deploys security daemons to extract and terminate you. 
+If the guards catch you its game over
+
+-End Goal-
+You have to collect all encrypted data while moving through the system, and transfer them to the dark web portal at the end
+The more data you collect the closer you will be to the end winning 

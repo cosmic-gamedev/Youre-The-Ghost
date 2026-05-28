@@ -1,0 +1,19 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Buildozer / Packaging
+.buildozer/
+bin/
+*.apk
+*.aab
+
+# Local Save Game Data / Cache
+youre_the_ghost_data.json
+.vscode/
+.idea/
+
+# OS specific files
+.DS_Store
+Thumbs.db
